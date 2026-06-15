@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSVPS A Building Campus Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="light"] {
+      --text-xs: clamp(.75rem, .7rem + .25vw, .875rem);
+      --text-sm: clamp(.875rem, .8rem + .35vw, 1rem);
+      --text-base: clamp(1rem, .95rem + .25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + .75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: .25rem;
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --color-bg: #f5f7fb;
+      --color-surface: #ffffff;
+      --color-surface-2: #eef3ff;
+      --color-surface-offset: #e7edf8;
+      --color-border: #d6dfef;
+      --color-text: #18253d;
+      --color-text-muted: #60708d;
+      --color-text-faint: #8a97af;
+      --color-primary: #174ea6;
+      --color-primary-hover: #103c84;
+      --color-success: #1c8f5f;
+      --color-warning: #d68411;
+      --color-error: #c94343;
+      --color-purple: #6f55d8;
+      --shadow-sm: 0 2px 6px rgba(21, 40, 84, .07);
+      --shadow-md: 0 10px 24px rgba(21, 40, 84, .12);
+      --radius-sm: .5rem;
+      --radius-md: .875rem;
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.5rem;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #0f1726;
+      --color-surface: #152238;
+      --color-surface-2: #192b47;
+      --color-surface-offset: #203454;
+      --color-border: #304768;
+      --color-text: #e9eef8;
+      --color-text-muted: #b8c3d8;
+      --color-text-faint: #8e9bb3;
+      --color-primary: #6fa4ff;
+      --color-primary-hover: #8ab5ff;
+      --color-success: #46c48d;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, .25);
+      --shadow-md: 0 10px 24px rgba(0, 0, 0, .35)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.55
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block
+    }
+
+    button,
+    input,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .app {
+      min-height: 100dvh
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(135deg, #17376d, #1b4ca2);
+      color: #fff;
+      box-shadow: var(--shadow-md)
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3)
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fff;
+      padding: .25rem;
+      box-shadow: var(--shadow-sm)
+    }
+
+    .brand h1 {
+      font-size: var(--text-lg);
+      line-height: 1.1
+    }
+
+    .brand p {
+      font-size: var(--text-sm);
+      opacity: .88
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap
+    }
+
+    .nav-chip,
+    .theme-toggle {
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      padding: .7rem 1rem;
+      border-radius: 999px
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #1a3d82, #214fa7);
+      color: #fff;
+      padding: var(--space-10) var(--space-6) var(--space-8)
+    }
+
+    .hero-inner {
+      max-width: 1440px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: var(--space-8);
+      align-items: center
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 1.2rem + 2vw, 3.4rem);
+      line-height: 1.08;
+      margin-top: var(--space-2)
+    }
+
+    .hero p {
+      max-width: 62ch;
+      color: #d8e6ff;
+      margin-top: var(--space-4)
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: var(--space-5)
+    }
+
+    .badge {
+      padding: .55rem .9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .15);
+      font-size: var(--text-sm)
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(10px)
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: var(--text-xl)
+    }
+
+    .layout {
+      max-width: 1440px;
+      margin: auto;
+      padding: var(--space-8) var(--space-6);
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: var(--space-6)
+    }
+
+    .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm)
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5)
+    }
+
+    .panel-head {
+      padding: var(--space-5);
+      border-bottom: 1px solid var(--color-border)
+    }
+
+    .panel-title {
+      font-size: var(--text-lg);
+      margin-bottom: .25rem
+    }
+
+    .panel-sub {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm)
+    }
+
+    .panel-body {
+      padding: var(--space-5)
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4)
+    }
+
+    .filter-btn {
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+      padding: .6rem .85rem;
+      border-radius: 999px;
+      color: var(--color-text-muted)
+    }
+
+    .filter-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff
+    }
+
+    .search-box {
+      position: relative
+    }
+
+    .search-box input,
+    .route-select {
+      width: 100%;
+      padding: .9rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-text)
+    }
+
+    .search-results {
+      margin-top: var(--space-4);
+      display: grid;
+      gap: var(--space-3);
+      max-height: 360px;
+      overflow: auto
+    }
+
+    .result-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      background: var(--color-surface);
+      display: grid;
+      gap: .35rem
+    }
+
+    .result-card.active {
+      border-color: var(--color-warning);
+      background: #fff7df
+    }
+
+    [data-theme="dark"] .result-card.active {
+      background: #43330d
+    }
+
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      align-items: center
+    }
+
+    .type-pill {
+      font-size: var(--text-xs);
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      background: var(--color-surface-2);
+      color: var(--color-text-muted);
+      text-transform: capitalize
+    }
+
+    .small {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted)
+    }
+
+    .meta-grid {
+      display: grid;
+      gap: var(--space-3)
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3)
+    }
+
+    .quick-btn {
+      padding: var(--space-4) var(--space-2);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      display: grid;
+      justify-items: center;
+      gap: .45rem;
+      font-size: var(--text-sm)
+    }
+
+    .quick-btn span:first-child {
+      font-size: 1.2rem
+    }
+
+    .content {
+      display: grid;
+      gap: var(--space-5)
+    }
+
+    .top-view {
+      padding: var(--space-5)
+    }
+
+    .top-view-wrap {
+      background: linear-gradient(180deg, #eff4ff, #dfeafc);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: var(--space-5);
+      align-items: center
+    }
+
+    .overview-svg {
+      width: 100%;
+      min-height: 280px
+    }
+
+    .map-card {
+      padding: var(--space-5)
+    }
+
+    .map-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4)
+    }
+
+    .legend {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted)
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: .4rem
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block
+    }
+
+    .floor-tabs {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap
+    }
+
+    .floor-btn {
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      padding: .7rem 1rem;
+      border-radius: 999px
+    }
+
+    .floor-btn.active {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary)
+    }
+
+    .map-wrap {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: var(--space-5)
+    }
+
+    .svg-shell {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      overflow: auto
+    }
+
+    .map-svg {
+      width: 100%;
+      min-height: 640px
+    }
+
+    .route-panel {
+      display: grid;
+      gap: var(--space-4);
+      align-content: start
+    }
+
+    .route-actions {
+      display: grid;
+      gap: var(--space-3)
+    }
+
+    .btn {
+      padding: .9rem 1rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 700
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff
+    }
+
+    .btn-secondary {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      color: var(--color-text)
+    }
+
+    .route-box,
+    .detail-box {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      background: var(--color-surface)
+    }
+
+    .steps {
+      display: grid;
+      gap: var(--space-2);
+      padding-left: 1rem
+    }
+
+    .steps li {
+      color: var(--color-text-muted)
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: var(--text-sm);
+      color: var(--color-success)
+    }
+
+    .status .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--color-success);
+      box-shadow: 0 0 0 rgba(28, 143, 95, .4);
+      animation: pulse 1.6s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(28, 143, 95, .4)
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(28, 143, 95, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(28, 143, 95, 0)
+      }
+    }
+
+    .footer {
+      padding: var(--space-6);
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm)
+    }
+
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-md);
+      max-width: 320px;
+      display: none
+    }
+
+    .toast.show {
+      display: block
+    }
+
+    .room {
+      fill: #ffffff;
+      stroke: #18304f;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: all .2s ease
+    }
+
+    .room.office,
+    .room.classroom,
+    .room.lab,
+    .room.facility,
+    .room.toilet {
+      fill: #ffffff
+    }
+
+    .room.highlight {
+      stroke: #e39000;
+      stroke-width: 4;
+      filter: drop-shadow(0 0 12px rgba(227, 144, 0, .35))
+    }
+
+    .corridor {
+      stroke: #495a73;
+      stroke-width: 8;
+      stroke-linecap: square;
+      fill: none
+    }
+
+    .route-path {
+      stroke: #ff4f4f;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 14 10;
+      animation: dash 1.2s linear infinite
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -48
+      }
+    }
+
+    .you-are-here {
+      fill: #10b981;
+      stroke: #fff;
+      stroke-width: 3
+    }
+
+    .tracker {
+      fill: #174ea6;
+      stroke: #fff;
+      stroke-width: 3
+    }
+
+    .room-label {
+      font-size: 16px;
+      font-weight: 800;
+      fill: #17376d;
+      text-anchor: middle
+    }
+
+    .room-sub {
+      font-size: 11px;
+      fill: #455a7c;
+      text-anchor: middle
+    }
+
+    .junction {
+      fill: #1d3557
+    }
+
+    .stair {
+      fill: #ffffff;
+      stroke: #18304f;
+      stroke-width: 2
+    }
+
+    .sr-only {
+      position: absolute;
+      left: -9999px
+    }
+
+    @media (max-width:1100px) {
+
+      .hero-inner,
+      .layout,
+      .map-wrap,
+      .top-view-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (max-width:700px) {
+      .topbar-inner {
+        padding: var(--space-4)
+      }
+
+      .hero,
+      .layout {
+        padding-left: var(--space-4);
+        padding-right: var(--space-4)
+      }
+
+      .brand h1 {
+        font-size: 1rem
+      }
+
+      .nav-actions {
+        display: none
+      }
+
+      .map-svg {
+        min-height: 520px
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="sr-only" href="#main-content">Skip to content</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-logo" src="./logo.png.png" alt="SSVPS college logo" width="56" height="56" />
+          <div>
+            <h1>SSVPS B. S. Deore College of Engineering</h1>
+            <p>Dhule, Maharashtra — A Building Campus Navigation</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a class="nav-chip" href="#top-view">Campus Map</a>
+          <a class="nav-chip" href="#search-panel">Search</a>
+          <a class="nav-chip" href="#route-panel">Directions</a>
+          <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="small" style="color:#ffe28a">Welcome to</div>
+          <h2>Campus Navigation and Guidance for Building A</h2>
+          <p>Search classrooms, laboratories, offices, toilets, faculty rooms, staff rooms, and administrative spaces.
+            The navigation engine shows a path from the main entrance or staircase to your selected destination and
+            supports staff-name search also.</p>
+          <div class="hero-badges">
+            <div class="badge">Ground Floor, First Floor, Second Floor</div>
+            <div class="badge">Room and staff search</div>
+            <div class="badge">Live tracking demo</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="small" style="color:#dbe6ff">Mapped spaces</div>
+          <strong id="roomCount">0 rooms</strong>
+          <div class="small" style="color:#dbe6ff;margin-top:.4rem">Includes offices, labs, classrooms, washrooms, staff
+            rooms, and department spaces in A Building.</div>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content" class="layout">
+      <aside class="sidebar">
+        <section id="search-panel" class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Find on Campus</div>
+            <div class="panel-sub">Search by room number, room name, category, or staff name.</div>
+          </div>
+          <div class="panel-body">
+            <div class="filter-tabs" id="filterTabs"></div>
+            <div class="search-box">
+              <input id="searchInput" type="text" placeholder="Search: 116, principal, Surekha, washroom..."
+                aria-label="Search room or staff" />
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Live Location Access</div>
+            <div class="panel-sub">Access your device GPS to find your starting point.</div>
+          </div>
+          <div class="panel-body meta-grid">
+            <div id="gpsStatusBox" class="small" style="color:var(--color-text-muted);">
+              Location access is off. Turn on to set your start point automatically.
+            </div>
+            <button class="btn btn-secondary" id="gpsToggleBtn"
+              style="display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Enable Real Location
+            </button>
+            <hr style="border:none; border-top:1px solid var(--color-border); margin:0;" />
+            <div><strong>Current node:</strong> <span id="currentNodeLabel">Main Entrance</span></div>
+            <div class="status"><span class="pulse"></span> Live tracking active</div>
+            <button class="btn btn-primary" id="toggleTrackingBtn">Start route simulation</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Quick Access</div>
+            <div class="panel-sub">Frequently searched places in A Building.</div>
+          </div>
+          <div class="panel-body quick-grid" id="quickAccess"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Selected Destination</div>
+            <div class="panel-sub">Room details, floor, staff, and navigation action.</div>
+          </div>
+          <div class="panel-body detail-box" id="detailPanel">
+            Select any room to view destination details.
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section id="top-view" class="panel top-view">
+          <div class="panel-title" style="margin-bottom:var(--space-2)">College Overview</div>
+          <div class="panel-sub" style="margin-bottom:var(--space-4)">A top-view style overview inspired by your
+            reference image, with Building A highlighted as the active navigation block.</div>
+          <div class="top-view-wrap">
+            <img src="./collegeview.png" alt="Top view of the SSVPS campus highlighting A Building and nearby blocks"
+              width="900" height="700" loading="lazy"
+              style="width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:var(--radius-lg);border:1px solid var(--color-border);box-shadow:var(--shadow-sm);" />
+            <div>
+              <div class="route-box">
+                <strong>Project scope</strong>
+                <p class="small" style="margin-top:.5rem">This prototype covers only Building A. It starts with the
+                  actual campus image you provided, then lets the user switch floors, search destinations, and follow an
+                  indoor route.</p>
+              </div>
+
+            </div>
+          </div>
+  </section>
+
+  <section class="panel map-card">
+    <div class="map-toolbar">
+      <div>
+        <div class="panel-title">Building A Indoor Map</div>
+        <div class="panel-sub">Vector floor map with search, route drawing, room highlighting, and staff lookup.</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#ffe49a"></i>Office</span>
+        <span><i class="dot" style="background:#cdeeff"></i>Classroom</span>
+        <span><i class="dot" style="background:#ccf3e3"></i>Lab</span>
+        <span><i class="dot" style="background:#ead8ff"></i>Faculty/Staff</span>
+        <span><i class="dot" style="background:#ffd5d5"></i>Toilet</span>
+      </div>
+    </div>
+
+    <div class="floor-tabs" id="floorTabs"></div>
+
+    <div class="map-wrap">
+      <div class="svg-shell">
+        <svg id="mapSvg" class="map-svg" viewBox="0 0 900 700" aria-label="A Building indoor navigation map"></svg>
+      </div>
+
+      <div id="route-panel" class="route-panel">
+        <div class="route-box">
+          <strong>Navigation</strong>
+          <div class="small" style="margin:.6rem 0 1rem">Choose a start point and destination to show the shortest path
+            in the selected floor.</div>
+          <div class="route-actions">
+            <label class="small">Start point</label>
+            <select id="startSelect" class="route-select"></select>
+            <label class="small">Destination</label>
+            <select id="destinationSelect" class="route-select"></select>
+            <button id="navigateBtn" class="btn btn-primary">Start navigation</button>
+            <button id="clearBtn" class="btn btn-secondary">Clear route</button>
+          </div>
+        </div>
+        <div class="route-box">
+          <strong>Route steps</strong>
+          <ol id="routeSteps" class="steps" style="margin-top:.8rem"></ol>
+        </div>
+        <div class="route-box">
+          <strong>Destination Photo</strong>
+          <div
+            style="margin-top:.8rem; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--color-border); background:var(--color-surface-2); display:flex; align-items:center; justify-content:center; min-height:180px;">
+            <img id="destinationImage" src="" alt="Room photo"
+              style="width:100%; height:auto; display:none; object-fit:cover;" />
+            <span id="destinationImagePlaceholder" class="small" style="color:var(--color-text-muted);">No destination
+              selected</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+  </main>
+
+  <footer class="footer">2026 SSVPS B. S. Deore College of Engineering, Dhule — Campus Navigation Prototype for A
+    Building</footer>
+  <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    const floors = {
+      ground: {
+        id: 'ground', name: 'Ground Floor', viewBox: '0 0 1200 1000', defaultStart: 'g_entrance',
+        nodes: {
+          g_entrance: { x: 600, y: 920, label: 'Porch Entrance' },
+          g_reception: { x: 600, y: 720, label: 'Reception Junction' },
+          g_left_1: { x: 450, y: 720, label: 'Left Corridor 1' },
+          g_left_2: { x: 300, y: 720, label: 'Left Corridor 2' },
+          g_left_3: { x: 150, y: 720, label: 'Mens Washroom Node' },
+          g_right_1: { x: 750, y: 720, label: 'Right Corridor 1' },
+          g_right_2: { x: 900, y: 720, label: 'Right Corridor 2' },
+          g_right_3: { x: 1050, y: 720, label: 'Ladies Washroom Node' },
+          g_mid: { x: 600, y: 550, label: 'Central Corridor' },
+          g_up_1: { x: 600, y: 380, label: 'Stairs Node' },
+          g_up_2: { x: 600, y: 280, label: 'Top Junction' },
+          g_top_left: { x: 480, y: 280, label: 'Chairman Side' },
+          g_top_right: { x: 720, y: 280, label: 'Meeting Hall Side' },
+          g_stair: { x: 500, y: 380, label: 'Staircase' }
+        },
+        edges: [
+          ['g_entrance', 'g_reception'], ['g_reception', 'g_left_1'], ['g_left_1', 'g_left_2'], ['g_left_2', 'g_left_3'],
+          ['g_reception', 'g_right_1'], ['g_right_1', 'g_right_2'], ['g_right_2', 'g_right_3'],
+          ['g_reception', 'g_mid'], ['g_mid', 'g_up_1'], ['g_up_1', 'g_up_2'],
+          ['g_up_1', 'g_stair'], ['g_up_2', 'g_top_left'], ['g_up_2', 'g_top_right']
+        ],
+        rooms: [
+          { id: '109', label: '109 Chairman Office', type: 'office', floor: 'Ground Floor', node: 'g_top_left', x: 230, y: 80, w: 370, h: 160, staff: [], search: ['109', 'chairman office'] },
+          { id: '110', label: '110 Meeting Hall', type: 'facility', floor: 'Ground Floor', node: 'g_top_right', x: 600, y: 80, w: 370, h: 160, staff: [], search: ['110', 'meeting hall'] },
+          { id: '109B', label: '109B Toilet', type: 'toilet', floor: 'Ground Floor', node: 'g_top_left', x: 230, y: 240, w: 70, h: 60, staff: [], search: ['109b', 'toilet', 'washroom'] },
+          { id: '108', label: '108 Waiting Area', type: 'facility', floor: 'Ground Floor', node: 'g_up_2', x: 300, y: 240, w: 180, h: 60, staff: [], search: ['108', 'waiting area', 'lobby'] },
+          { id: '111', label: '111 Pantry', type: 'facility', floor: 'Ground Floor', node: 'g_top_right', x: 720, y: 240, w: 150, h: 60, staff: [], search: ['111', 'pantry'] },
+          { id: '110A', label: '110A Toilet', type: 'toilet', floor: 'Ground Floor', node: 'g_top_right', x: 870, y: 240, w: 100, h: 60, staff: [], search: ['110a', 'toilet', 'washroom'] },
+          { id: '106', label: '106 Students Section', type: 'office', floor: 'Ground Floor', node: 'g_mid', x: 200, y: 440, w: 200, h: 220, staff: [], search: ['106', 'students section'] },
+          { id: '107', label: '107 Office Store', type: 'office', floor: 'Ground Floor', node: 'g_mid', x: 400, y: 440, w: 180, h: 220, staff: [], search: ['107', 'office store'] },
+          { id: '112-114', label: '112-114 Board Room', type: 'office', floor: 'Ground Floor', node: 'g_mid', x: 620, y: 440, w: 360, h: 220, staff: [], search: ['112', '113', '114', 'board room'] },
+          { id: '104', label: '104 Mens Washroom', type: 'toilet', floor: 'Ground Floor', node: 'g_left_3', x: 60, y: 650, w: 120, h: 100, staff: [], search: ['104', 'mens washroom', 'drinking water', 'toilet'] },
+          { id: '115', label: '115 Ladies Washroom', type: 'toilet', floor: 'Ground Floor', node: 'g_right_3', x: 1020, y: 650, w: 120, h: 100, staff: [], search: ['115', 'ladies washroom', 'toilet'] },
+          { id: '103', label: '103 Accountant Office', type: 'office', floor: 'Ground Floor', node: 'g_left_2', x: 220, y: 740, w: 160, h: 160, staff: [], search: ['103', 'accountant office'] },
+          { id: '102', label: '102 Registrar', type: 'office', floor: 'Ground Floor', node: 'g_left_1', x: 380, y: 740, w: 140, h: 160, staff: [], search: ['102', 'registrar'] },
+          { id: '101', label: '101 Reception', type: 'office', floor: 'Ground Floor', node: 'g_reception', x: 520, y: 740, w: 160, h: 160, staff: [], search: ['101', 'reception', 'inquiry reception'] },
+          { id: '117', label: '117 Principal Office', type: 'office', floor: 'Ground Floor', node: 'g_right_1', x: 680, y: 740, w: 160, h: 160, staff: ['Dr. Hitendra Dhansing Patil'], search: ['117', 'principal office', 'principal', 'dr hitendra dhansing patil'] },
+          { id: '116', label: '116 Administrative Office', type: 'office', floor: 'Ground Floor', node: 'g_right_2', x: 840, y: 740, w: 160, h: 160, staff: [], search: ['116', 'administrative office'] }
+        ]
+      },
+    first: {
+      id: 'first', name: 'First Floor', viewBox: '0 0 1200 1000', defaultStart: 'f_stairs',
+        nodes: {
+        f_stairs: { x: 500, y: 380, label: 'Staircase' },
+        f_center: { x: 600, y: 720, label: 'Central Corridor' },
+        f_left_1: { x: 450, y: 720, label: 'Left Corridor 1' },
+        f_left_2: { x: 300, y: 720, label: 'Left Corridor 2' },
+        f_left_3: { x: 150, y: 720, label: 'Ladies Toilet Node' },
+        f_right_1: { x: 750, y: 720, label: 'Right Corridor 1' },
+        f_right_2: { x: 900, y: 720, label: 'Right Corridor 2' },
+        f_right_3: { x: 1050, y: 720, label: 'Dept Library Node' },
+        f_mid: { x: 600, y: 550, label: 'Vertical Corridor Mid' },
+        f_up_1: { x: 600, y: 380, label: 'Vertical Corridor Top' },
+        f_up_2: { x: 600, y: 280, label: 'Top Junction' },
+        f_top_left: { x: 450, y: 280, label: 'Classroom 1 Side' },
+        f_top_right: { x: 750, y: 280, label: 'Lab 3 Side' }
+      },
+      edges: [
+        ['f_center', 'f_left_1'], ['f_left_1', 'f_left_2'], ['f_left_2', 'f_left_3'],
+        ['f_center', 'f_right_1'], ['f_right_1', 'f_right_2'], ['f_right_2', 'f_right_3'],
+        ['f_center', 'f_mid'], ['f_mid', 'f_up_1'], ['f_up_1', 'f_up_2'],
+        ['f_up_1', 'f_stairs'], ['f_up_2', 'f_top_left'], ['f_up_2', 'f_top_right']
+      ],
+        rooms: [
+          { id: '201', label: '201 Classroom 1', type: 'classroom', floor: 'First Floor', node: 'f_top_left', x: 230, y: 80, w: 330, h: 180, staff: [], search: ['201', 'classroom 1'] },
+          { id: '202', label: '202 Staff Room', type: 'facility', floor: 'First Floor', node: 'f_up_2', x: 560, y: 80, w: 100, h: 180, staff: ['Bharati Devidas Patil', 'Vishal Ramdas Deshmukh', 'Varsha Vaibhav Patil', 'Puja Piyush Patil'], search: ['202', 'staff room', 'bharati devidas patil', 'vishal ramdas deshmukh', 'varsha vaibhav patil', 'puja piyush patil'] },
+          { id: '203', label: '203 Lab 3', type: 'lab', floor: 'First Floor', node: 'f_top_right', x: 660, y: 80, w: 320, h: 180, staff: [], search: ['203', 'lab 3'] },
+          { id: '218', label: '218 Staff Room', type: 'facility', floor: 'First Floor', node: 'f_mid', x: 400, y: 440, w: 180, h: 100, staff: ['Dr. Surekha h. Patil'], search: ['218', 'staff room', 'dr surekha h. patil'] },
+          { id: '217', label: '217 Department Office', type: 'office', floor: 'First Floor', node: 'f_left_1', x: 400, y: 540, w: 180, h: 120, staff: [], search: ['217', 'department office'] },
+          { id: '216', label: '216 Lab 2', type: 'lab', floor: 'First Floor', node: 'f_left_2', x: 180, y: 440, w: 220, h: 220, staff: [], search: ['216', 'lab 2'] },
+          { id: '204', label: '204 Power Room', type: 'facility', floor: 'First Floor', node: 'f_up_1', x: 620, y: 320, w: 80, h: 100, staff: [], search: ['204', 'power room', 'power'] },
+          { id: '205', label: '205 Server Room', type: 'facility', floor: 'First Floor', node: 'f_mid', x: 620, y: 420, w: 80, h: 100, staff: [], search: ['205', 'server room', 'server'] },
+          { id: '206', label: '206 HOD Room', type: 'office', floor: 'First Floor', node: 'f_mid', x: 620, y: 520, w: 80, h: 140, staff: ['Dr. Indrabhan Borse'], search: ['206', 'hod room', 'dr indrabhan borse'] },
+          { id: '207', label: '207 Staff Room', type: 'facility', floor: 'First Floor', node: 'f_right_1', x: 700, y: 440, w: 140, h: 220, staff: ['Dr. Mayur N. Agrawal', 'Priti Sahebrao Gangurde', ' Rajendra Vasantrao Patil'], search: ['207', 'staff room', 'mayur n agrawal', 'priti sahebrao gangurde', 'rajendra vasantrao patil'] },
+          { id: '208', label: '208 Lab 4', type: 'lab', floor: 'First Floor', node: 'f_right_2', x: 840, y: 440, w: 140, h: 220, staff: [], search: ['208', 'lab 4'] },
+          { id: '215', label: '215 Ladies Toilet', type: 'toilet', floor: 'First Floor', node: 'f_left_3', x: 50, y: 640, w: 100, h: 80, staff: [], search: ['215', 'ladies toilet'] },
+          { id: '214', label: '214 Ladies Common Room', type: 'facility', floor: 'First Floor', node: 'f_left_3', x: 150, y: 640, w: 130, h: 80, staff: [], search: ['214', 'ladies common room'] },
+          { id: '210', label: '210 Dept Library', type: 'facility', floor: 'First Floor', node: 'f_right_3', x: 1000, y: 640, w: 120, h: 80, staff: ['Manish Prakashrao Patil'], search: ['210', 'dept library', 'library', 'manish prakashrao patil'] },
+          { id: '212', label: '212 Lab 1', type: 'lab', floor: 'First Floor', node: 'f_left_2', x: 180, y: 740, w: 400, h: 180, staff: [], search: ['212', 'lab 1'] },
+          { id: '211', label: '211 Classroom 2', type: 'classroom', floor: 'First Floor', node: 'f_right_1', x: 620, y: 740, w: 260, h: 180, staff: [], search: ['211', 'classroom 2'] },
+          { id: '209', label: '209 Meeting Hall', type: 'facility', floor: 'First Floor', node: 'f_right_2', x: 880, y: 740, w: 100, h: 180, staff: [], search: ['209', 'meeting hall'] }
+        ]
+    },
+    second: {
+      id: 'second', name: 'Second Floor', viewBox: '0 0 1200 1000', defaultStart: 's_stairs',
+        nodes: {
+        s_stairs: { x: 500, y: 380, label: 'Staircase' },
+        s_center: { x: 600, y: 720, label: 'Central Corridor' },
+        s_left_1: { x: 450, y: 720, label: 'Left Corridor 1' },
+        s_left_2: { x: 300, y: 720, label: 'Left Corridor 2' },
+        s_left_3: { x: 150, y: 720, label: 'Store Node' },
+        s_right_1: { x: 750, y: 720, label: 'Right Corridor 1' },
+        s_right_2: { x: 900, y: 720, label: 'Right Corridor 2' },
+        s_right_3: { x: 1050, y: 720, label: 'Gents Toilet Node' },
+        s_mid: { x: 600, y: 550, label: 'Vertical Corridor Mid' },
+        s_up_1: { x: 600, y: 380, label: 'Vertical Corridor Top' },
+        s_up_2: { x: 600, y: 280, label: 'Top Junction' }
+      },
+      edges: [
+        ['s_center', 's_left_1'], ['s_left_1', 's_left_2'], ['s_left_2', 's_left_3'],
+        ['s_center', 's_right_1'], ['s_right_1', 's_right_2'], ['s_right_2', 's_right_3'],
+        ['s_center', 's_mid'], ['s_mid', 's_up_1'], ['s_up_1', 's_up_2'],
+        ['s_up_1', 's_stairs']
+      ],
+        rooms: [
+          { id: '301', label: '301 Computer Center', type: 'lab', floor: 'Second Floor', node: 's_up_2', x: 350, y: 80, w: 500, h: 180, staff: [], search: ['301', 'computer center'] },
+          { id: '313', label: '313 Staff Room', type: 'facility', floor: 'Second Floor', node: 's_mid', x: 480, y: 440, w: 100, h: 100, staff: ['Vacant'], search: ['313', 'staff room', 'vacant'] },
+          { id: '312', label: '312 Faculty Room', type: 'office', floor: 'Second Floor', node: 's_left_1', x: 480, y: 540, w: 100, h: 120, staff: ['Shailesh S. Deore'], search: ['312', 'faculty room', 'shailesh s. deore'] },
+          { id: '310', label: '310 Lab-6', type: 'lab', floor: 'Second Floor', node: 's_left_2', x: 260, y: 440, w: 220, h: 220, staff: [], search: ['310', 'lab-6', 'lab 6'] },
+          { id: '302', label: '302 Classroom 2', type: 'classroom', floor: 'Second Floor', node: 's_right_1', x: 620, y: 440, w: 200, h: 220, staff: [], search: ['302', 'classroom 2'] },
+          { id: '303', label: '303 Staff Room', type: 'facility', floor: 'Second Floor', node: 's_right_2', x: 820, y: 440, w: 120, h: 220, staff: ['Manish Rajendraprasad Tiwari', 'Hemant Pramod Mande', 'Amol Suresh Suryavanshi'], search: ['303', 'staff room', 'manish rajendraprasad tiwari', 'hemant pramod mande', 'amol suresh suryavanshi'] },
+          { id: '311', label: '311 Store', type: 'facility', floor: 'Second Floor', node: 's_left_3', x: 160, y: 640, w: 100, h: 80, staff: [], search: ['311', 'store'] },
+          { id: '304', label: '304 Gents Toilet', type: 'toilet', floor: 'Second Floor', node: 's_right_3', x: 940, y: 640, w: 100, h: 80, staff: [], search: ['304', 'gents toilet'] },
+          { id: '308', label: '308 Lab-5', type: 'lab', floor: 'Second Floor', node: 's_left_2', x: 260, y: 740, w: 160, h: 180, staff: [], search: ['308', 'lab-5', 'lab 5'] },
+          { id: '307', label: '307 Lab-4', type: 'lab', floor: 'Second Floor', node: 's_left_1', x: 420, y: 740, w: 200, h: 180, staff: [], search: ['307', 'lab-4', 'lab 4'] },
+          { id: '306', label: '306 Classroom', type: 'classroom', floor: 'Second Floor', node: 's_right_1', x: 620, y: 740, w: 200, h: 180, staff: [], search: ['306', 'classroom'] },
+          { id: '305', label: '305 Staff Room', type: 'facility', floor: 'Second Floor', node: 's_right_2', x: 820, y: 740, w: 120, h: 180, staff: ['Roshani Raosaheb Borse', 'Bhagyashri Bhaskar Jawale', 'Monika H. Patil', 'Himani Rohidas Sonawane'], search: ['305', 'staff room', 'roshani raosaheb borse', 'bhagyashri bhaskar jawale', 'monika h patil', 'himani rohidas sonawane'] }
+        ]
+    }
+    };
+    const categoryColors = { office: 'office', classroom: 'classroom', lab: 'lab', facility: 'facility', toilet: 'toilet' };
+    const roomPhotos = { "101": "101.jpg.jpeg", "102": "102.jpg.jpeg", "103": "103.jpg.jpeg", "104": "104.jpg.jpeg", "105": "105.jpg.jpeg", "106": "106.jpg.jpeg", "107": "107.jpg.jpeg", "108": "108.jpg.jpeg", "109": "109.jpg.jpeg", "110": "110.jpg.jpeg", "111": "111.jpg.jpeg", "112-114": "112.jpeg", "115": "115.jpg.jpeg", "116": "116.jpg.jpeg", "117": "117.jpg.jpeg", "201": "201.jpg.jpeg", "202": "202.jpg.jpeg", "203": "203.jpg.jpeg", "204": "204.jpg.jpeg", "205": "205.jpg.jpeg", "206": "206.jpg.jpeg", "207": "207.jpg.jpeg", "208": "208.jpg.jpeg", "209": "209.jpg.jpeg", "210": "210.jpg.jpeg", "211": "211.jpg.jpeg", "212": "212.jpg.jpeg", "214": "214.jpg.jpeg", "216": "216.jpg.jpeg", "217": "217.jpg.jpeg", "218": "218.jpg.jpeg", "301": "301.jpg.jpeg", "302": "302.jpg.jpeg", "303": "303.jpg.jpeg", "304": "304.jpg.jpeg", "305": "305.jpg.jpeg", "306": "306.jpg.jpeg", "307": "307.jpg.jpeg", "308": "308.jpg.jpeg", "310": "310.jpg.jpeg", "311": "311.jpg.jpeg", "312": "312.jpg.jpeg", "313": "313.jpg.jpeg" };
+    const quickAccessIds = ['101', '117', '206', '210', '301', '304', '215', '217'];
+    const filters = ['all', 'office', 'classroom', 'lab', 'facility', 'toilet', 'staff'];
+    let currentFloor = 'ground';
+    let currentFilter = 'all';
+    let selectedRoomId = null;
+    let trackingInterval = null;
+    let trackingPath = [];
+    let trackingIndex = 0;
+
+    const allRooms = Object.values(floors).flatMap(f => f.rooms.map(r => ({ ...r, floorKey: f.id })));
+    document.getElementById('roomCount').textContent = `${allRooms.length} mapped destinations`;
+
+    const filterTabs = document.getElementById('filterTabs');
+    const searchResults = document.getElementById('searchResults');
+    const searchInput = document.getElementById('searchInput');
+    const detailPanel = document.getElementById('detailPanel');
+    const floorTabs = document.getElementById('floorTabs');
+    const mapSvg = document.getElementById('mapSvg');
+    const startSelect = document.getElementById('startSelect');
+    const destinationSelect = document.getElementById('destinationSelect');
+    const routeSteps = document.getElementById('routeSteps');
+    const toast = document.getElementById('toast');
+    const currentNodeLabel = document.getElementById('currentNodeLabel');
+    const quickAccess = document.getElementById('quickAccess');
+
+    function distance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y) }
+
+    function shortestPath(floorKey, start, end) {
+      const floor = floors[floorKey];
+      const nodes = floor.nodes;
+      const adj = {};
+      Object.keys(nodes).forEach(k => adj[k] = []);
+      floor.edges.forEach(([a, b]) => {
+        const w = distance(nodes[a], nodes[b]);
+        adj[a].push({ node: b, w }); adj[b].push({ node: a, w });
+      });
+      const dist = {}; const prev = {}; const unvisited = new Set(Object.keys(nodes));
+      Object.keys(nodes).forEach(k => dist[k] = Infinity); dist[start] = 0;
+      while (unvisited.size) {
+        let cur = null; let best = Infinity;
+        unvisited.forEach(n => { if (dist[n] < best) { best = dist[n]; cur = n; } });
+        if (cur === null) break; if (cur === end) break; unvisited.delete(cur);
+        adj[cur].forEach(({ node, w }) => {
+          if (!unvisited.has(node)) return;
+          const alt = dist[cur] + w;
+          if (alt < dist[node]) { dist[node] = alt; prev[node] = cur; }
+        });
+      }
+      const path = []; let u = end;
+      if (prev[u] || u === start) { while (u) { path.unshift(u); if (u === start) break; u = prev[u]; } }
+      return path;
+    }
+
+    function formatType(type) { return type === 'facility' ? 'facility' : type }
+
+    function updateDestinationImage(id) {
+      const imgElem = document.getElementById('destinationImage');
+      const placeholder = document.getElementById('destinationImagePlaceholder');
+      if (roomPhotos[id]) {
+        imgElem.src = `./room_photos/${roomPhotos[id]}`;
+        imgElem.style.display = 'block';
+        placeholder.style.display = 'none';
+      } else {
+        imgElem.style.display = 'none';
+        placeholder.textContent = 'No photo available';
+        placeholder.style.display = 'block';
+      }
+    }
+
+    function renderFilters() {
+      filterTabs.innerHTML = '';
+      filters.forEach(filter => {
+        const btn = document.createElement('button');
+        btn.className = `filter-btn ${currentFilter === filter ? 'active' : ''}`;
+        btn.textContent = filter === 'all' ? 'All' : filter;
+        btn.onclick = () => { currentFilter = filter; renderFilters(); renderSearchResults(); };
+        filterTabs.appendChild(btn);
+      });
+    }
+
+    function matchesSearch(room, term) {
+      const q = term.toLowerCase().trim();
+      if (!q) return true;
+      return room.label.toLowerCase().includes(q) || room.id.toLowerCase().includes(q) || room.floor.toLowerCase().includes(q) || room.search.some(s => s.toLowerCase().includes(q)) || room.staff.some(s => s.toLowerCase().includes(q));
+    }
+
+    function matchesFilter(room) {
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'staff') return room.staff.length > 0;
+      return room.type === currentFilter;
+    }
+
+    function renderSearchResults() {
+      const term = searchInput.value || '';
+      const results = allRooms.filter(r => matchesFilter(r) && matchesSearch(r, term)).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+      searchResults.innerHTML = '';
+      results.forEach(room => {
+        const card = document.createElement('button');
+        card.className = `result-card ${selectedRoomId === room.id ? 'active' : ''}`;
+        card.onclick = () => selectRoom(room.id, room.floorKey, true);
+        card.innerHTML = `<div class="result-line"><strong>${room.label}</strong><span class="type-pill">${formatType(room.type)}</span></div><div class="small">${room.floor}</div><div class="small">${room.staff.length ? room.staff.join(', ') : 'No staff name added'}</div>`;
+        searchResults.appendChild(card);
+      });
+      if (!results.length) searchResults.innerHTML = '<div class="small">No destination found for this search.</div>';
+    }
+
+    function renderQuickAccess() {
+      quickAccess.innerHTML = '';
+      quickAccessIds.forEach(id => {
+        const room = allRooms.find(r => r.id === id);
+        const btn = document.createElement('button');
+        btn.className = 'quick-btn';
+        btn.innerHTML = `<span>${room.type === 'lab' ? '🧪' : room.type === 'classroom' ? '🏫' : room.type === 'toilet' ? '🚻' : '🏢'}</span><span>${room.id}</span>`;
+        btn.onclick = () => selectRoom(room.id, room.floorKey, true);
+        quickAccess.appendChild(btn);
+      });
+    }
+
+    function renderFloorTabs() {
+      floorTabs.innerHTML = '';
+      Object.values(floors).forEach(floor => {
+        const btn = document.createElement('button');
+        btn.className = `floor-btn ${currentFloor === floor.id ? 'active' : ''}`;
+        btn.textContent = floor.name;
+        btn.onclick = () => { currentFloor = floor.id; renderFloorTabs(); populateSelectors(); renderMap(); };
+        floorTabs.appendChild(btn);
+      });
+    }
+
+    function populateSelectors() {
+      const floor = floors[currentFloor];
+      startSelect.innerHTML = '';
+      destinationSelect.innerHTML = '<option value="">Select destination</option>';
+      if (typeof gpsEnabled !== 'undefined' && gpsEnabled) {
+        const opt = document.createElement('option'); opt.value = 'g_entrance'; opt.textContent = '📍 My Real Location'; startSelect.appendChild(opt);
+      }
+      Object.entries(floor.nodes).forEach(([key, node]) => {
+        const option = document.createElement('option'); option.value = key; option.textContent = node.label; startSelect.appendChild(option);
+      });
+      floor.rooms.forEach(room => {
+        const option = document.createElement('option'); option.value = room.id; option.textContent = `${room.id} - ${room.label.replace(/^\d+[A-Z]?\s*/, '')}`; destinationSelect.appendChild(option);
+      });
+      startSelect.value = floor.defaultStart;
+    }
+
+    function selectRoom(id, floorKey, focusMap = false) {
+      selectedRoomId = id;
+      currentFloor = floorKey;
+      renderFloorTabs();
+      populateSelectors();
+      destinationSelect.value = id;
+      renderMap();
+      renderSearchResults();
+      const room = allRooms.find(r => r.id === id);
+      detailPanel.innerHTML = `<strong>${room.label}</strong><div class="small" style="margin-top:.5rem">${room.floor}</div><div class="small" style="margin-top:.35rem">Category: ${formatType(room.type)}</div><div class="small" style="margin-top:.35rem">${room.staff.length ? 'Staff: ' + room.staff.join(', ') : 'Staff details not provided for this room.'}</div><div style="margin-top:1rem"><button class="btn btn-primary" onclick="document.getElementById('navigateBtn').click()">Navigate</button></div>`;
+      updateDestinationImage(id);
+      if (focusMap) document.getElementById('route-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function line(x1, y1, x2, y2, cls = 'corridor') {
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" />`;
+    }
+
+    function buildMapSvg() {
+      const floor = floors[currentFloor];
+      const routeData = mapSvg.dataset.route ? JSON.parse(mapSvg.dataset.route) : null;
+      let roomSvg = '';
+      floor.rooms.forEach(room => {
+        const isSelected = room.id === selectedRoomId;
+        const displayName = room.label.replace(/^\d+[A-Z]?\s*/, '').replace('Office Superintendent Office', 'Office Supdt.').replace('Department Library', 'Dept Library');
+        roomSvg += `<g tabindex="0" role="button" aria-label="${room.label}" onclick="window.selectRoom('${room.id}','${floor.id}',false)">
+          <rect x="${room.x}" y="${room.y}" width="${room.w}" height="${Math.max(room.h, 40)}" rx="2" class="room ${room.type}${isSelected ? ' highlight' : ''}" fill="white" />
+          <text x="${room.x + room.w / 2}" y="${room.y + Math.max(room.h, 40) / 2 - 8}" class="room-label">${room.id}</text>
+          <text x="${room.x + room.w / 2}" y="${room.y + Math.max(room.h, 40) / 2 + 16}" class="room-sub">${displayName.slice(0, 26)}</text>
+        </g>`;
+      });
+      const edgeSvg = floor.edges.map(([a, b]) => line(floor.nodes[a].x, floor.nodes[a].y, floor.nodes[b].x, floor.nodes[b].y)).join('');
+      const nodeSvg = Object.values(floor.nodes).map(n => `<circle cx="${n.x}" cy="${n.y}" r="4" class="junction" />`).join('');
+      let stairSvg = '';
+      let sx = 440, sy = 340, sw = 100, sh = 80;
+      stairSvg = `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" class="stair"/>
+        <line x1="${sx + 20}" y1="${sy + 10}" x2="${sx + 20}" y2="${sy + sh - 10}" class="room-sub"/>
+        <line x1="${sx + 40}" y1="${sy + 10}" x2="${sx + 40}" y2="${sy + sh - 10}" class="room-sub"/>
+        <line x1="${sx + 60}" y1="${sy + 10}" x2="${sx + 60}" y2="${sy + sh - 10}" class="room-sub"/>
+        <line x1="${sx + 80}" y1="${sy + 10}" x2="${sx + 80}" y2="${sy + sh - 10}" class="room-sub"/>
+        <text x="${sx + sw / 2}" y="${sy + sh / 2 + 4}" text-anchor="middle" class="room-sub">Stairs</text>`;
+      let routeSvg = '';
+      if (routeData && routeData.floor === currentFloor && routeData.points.length > 1) {
+        routeSvg = `<polyline points="${routeData.points.map(p => `${p.x},${p.y}`).join(' ')}" class="route-path" />`;
+      }
+      let trackerSvg = '';
+      if (routeData && routeData.floor === currentFloor && routeData.current) {
+        trackerSvg = `<circle cx="${routeData.current.x}" cy="${routeData.current.y}" r="11" class="tracker" />`;
+      }
+      let entrance = '';
+      let distanceSvg = '';
+      if (currentFloor === 'ground') {
+        entrance = `<circle cx="600" cy="920" r="13" class="you-are-here" /><text x="600" y="951" class="room-sub">Entrance</text>`;
+        const distances = [
+          { x: 500, y: 710, text: '2m' }, { x: 400, y: 710, text: '5m' }, { x: 300, y: 710, text: '7m' }, { x: 150, y: 710, text: '12m' },
+          { x: 660, y: 710, text: '2m' }, { x: 720, y: 710, text: '5m' }, { x: 800, y: 710, text: '8m' }, { x: 860, y: 710, text: '10m' }, { x: 920, y: 710, text: '12m' }, { x: 1020, y: 710, text: '14m' },
+          { x: 630, y: 380, text: '18m (Total 28m)' }
+        ];
+        distanceSvg = distances.map(m => `<text x="${m.x}" y="${m.y}" font-size="12px" fill="#d68411" font-weight="800" text-anchor="middle" style="text-shadow: 1px 1px 2px #fff, -1px -1px 2px #fff, 1px -1px 2px #fff, -1px 1px 2px #fff;">${m.text}</text>`).join('');
+      } else if (currentFloor === 'first') {
+        const distances = [
+          { x: 500, y: 270, text: '2m' },
+          { x: 615, y: 480, text: '3m' },
+          { x: 450, y: 710, text: '1m' },
+          { x: 300, y: 710, text: '2m' },
+          { x: 750, y: 710, text: '1m' },
+          { x: 900, y: 710, text: '3.5m' }
+        ];
+        distanceSvg = distances.map(m => `<text x="${m.x}" y="${m.y}" font-size="12px" fill="#d68411" font-weight="800" text-anchor="middle" style="text-shadow: 1px 1px 2px #fff, -1px -1px 2px #fff, 1px -1px 2px #fff, -1px 1px 2px #fff;">${m.text}</text>`).join('');
+      } else if (currentFloor === 'second') {
+        const distances = [
+          { x: 500, y: 270, text: '2m' },
+          { x: 615, y: 480, text: '3.5m' },
+          { x: 615, y: 600, text: '4m' },
+          { x: 450, y: 710, text: '3m' },
+          { x: 300, y: 710, text: '4m' },
+          { x: 150, y: 710, text: '7m' },
+          { x: 750, y: 710, text: '1m' },
+          { x: 900, y: 710, text: '6m' }
+        ];
+        distanceSvg = distances.map(m => `<text x="${m.x}" y="${m.y}" font-size="12px" fill="#d68411" font-weight="800" text-anchor="middle" style="text-shadow: 1px 1px 2px #fff, -1px -1px 2px #fff, 1px -1px 2px #fff, -1px 1px 2px #fff;">${m.text}</text>`).join('');
+      }
+      const title = currentFloor === 'ground' ? 'BUILDING A : GROUND FLOOR' : currentFloor === 'first' ? 'BUILDING A : FIRST FLOOR' : 'BUILDING A : SECOND FLOOR';
+      mapSvg.setAttribute('viewBox', floor.viewBox);
+      mapSvg.innerHTML = `<rect x="0" y="0" width="1200" height="1000" rx="8" fill="#ffffff" stroke="#d7dfeb" stroke-width="2" />
+      <text x="600" y="34" text-anchor="middle" style="font-size:22px;font-weight:800;fill:#18304f">${title}</text>`;
+      mapSvg.innerHTML += `${edgeSvg}${stairSvg}${roomSvg}${routeSvg}${nodeSvg}${entrance}${distanceSvg}${trackerSvg}`;
+    }
+    function renderMap() { buildMapSvg(); }
+    window.selectRoom = selectRoom;
+
+    function startNavigation() {
+      const floor = floors[currentFloor];
+      const start = startSelect.value;
+      const destId = destinationSelect.value;
+      if (!destId) { routeSteps.innerHTML = '<li>Select a destination room.</li>'; return; }
+      const room = floor.rooms.find(r => r.id === destId);
+      selectedRoomId = room.id;
+      updateDestinationImage(room.id);
+      const path = shortestPath(currentFloor, start, room.node);
+      const points = path.map(k => floor.nodes[k]);
+      mapSvg.dataset.route = JSON.stringify({ floor: currentFloor, points, current: floor.nodes[start] });
+      renderMap();
+      renderSearchResults();
+      detailPanel.innerHTML = `<strong>${room.label}</strong><div class="small" style="margin-top:.5rem">${room.floor}</div><div class="small" style="margin-top:.35rem">Route from ${floor.nodes[start].label}</div><div class="small" style="margin-top:.35rem">${room.staff.length ? 'Staff: ' + room.staff.join(', ') : 'General destination'}</div>`;
+      routeSteps.innerHTML = path.map((nodeKey, idx) => {
+        const label = floor.nodes[nodeKey].label;
+        if (idx === 0) return `<li>Start from ${label}.</li>`;
+        if (idx === path.length - 1) return `<li>Reach ${room.label}.</li>`;
+        return `<li>Move through ${label}.</li>`;
+      }).join('');
+      trackingPath = points;
+      trackingIndex = 0;
+      currentNodeLabel.textContent = floor.nodes[start].label;
+      showToast(`Navigation started to ${room.label} — ${room.floor}`);
+    }
+
+    function clearRoute() {
+      delete mapSvg.dataset.route;
+      routeSteps.innerHTML = '';
+      renderMap();
+      showToast('Route cleared.');
+    }
+
+    function toggleTracking() {
+      const btn = document.getElementById('toggleTrackingBtn');
+      if (trackingInterval) {
+        clearInterval(trackingInterval); trackingInterval = null; btn.textContent = 'Start tracking'; showToast('Tracking paused.'); return;
+      }
+      if (!trackingPath.length) { startNavigation(); }
+      const routeData = mapSvg.dataset.route ? JSON.parse(mapSvg.dataset.route) : null;
+      if (!routeData || routeData.points.length < 1) { return; }
+      btn.textContent = 'Pause tracking';
+      trackingInterval = setInterval(() => {
+        const data = JSON.parse(mapSvg.dataset.route);
+        data.current = trackingPath[Math.min(trackingIndex, trackingPath.length - 1)];
+        mapSvg.dataset.route = JSON.stringify(data);
+        currentNodeLabel.textContent = Object.values(floors[data.floor].nodes).find(n => n.x === data.current.x && n.y === data.current.y)?.label || 'Moving';
+        renderMap();
+        trackingIndex += 1;
+        if (trackingIndex >= trackingPath.length) { clearInterval(trackingInterval); trackingInterval = null; btn.textContent = 'Start tracking'; showToast('Destination reached.'); }
+      }, 1200);
+    }
+
+    function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2800); }
+
+    let gpsEnabled = false;
+    const gpsToggleBtn = document.getElementById('gpsToggleBtn');
+    const gpsStatusBox = document.getElementById('gpsStatusBox');
+
+    if (gpsToggleBtn) {
+      gpsToggleBtn.addEventListener('click', () => {
+        if (!gpsEnabled) {
+          if ("geolocation" in navigator) {
+            gpsToggleBtn.innerHTML = '<span class="pulse" style="background:var(--color-text);box-shadow:none;animation:none;"></span> Requesting...';
+            navigator.geolocation.getCurrentPosition((position) => {
+              gpsEnabled = true;
+              const lat = position.coords.latitude.toFixed(5);
+              const lng = position.coords.longitude.toFixed(5);
+              gpsToggleBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg> Disable Real Location';
+              gpsToggleBtn.className = 'btn btn-primary';
+              gpsToggleBtn.style.background = 'var(--color-surface-2)';
+              gpsToggleBtn.style.color = 'var(--color-error)';
+              gpsToggleBtn.style.borderColor = 'var(--color-error)';
+
+              gpsStatusBox.innerHTML = `<span style="color:var(--color-success)">✓ Access Granted</span><br/>Lat: ${lat}, Lng: ${lng}<br/>Mapped to: <strong>Main Entrance</strong>`;
+
+              currentFloor = 'ground';
+              renderFloorTabs();
+              populateSelectors();
+              startSelect.value = 'g_entrance';
+              renderMap();
+              showToast('Live location accessed successfully.');
+            }, (error) => {
+              let msg = 'Error getting location.';
+              if (error.code === 1) msg = 'Location permission denied by user.';
+              showToast(msg);
+              gpsToggleBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg> Enable Real Location';
+            }, { enableHighAccuracy: true });
+          } else {
+            showToast('Geolocation is not supported by your browser.');
+          }
+        } else {
+          gpsEnabled = false;
+          gpsToggleBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg> Enable Real Location';
+          gpsToggleBtn.className = 'btn btn-secondary';
+          gpsToggleBtn.style = 'display:flex; align-items:center; justify-content:center; gap:0.5rem;';
+          gpsStatusBox.innerHTML = 'Location access is off. Turn on to set your start point automatically.';
+          populateSelectors();
+          showToast('Live location disabled.');
+        }
+      });
+    }
+
+    document.getElementById('navigateBtn').addEventListener('click', startNavigation);
+    document.getElementById('clearBtn').addEventListener('click', clearRoute);
+    document.getElementById('toggleTrackingBtn').addEventListener('click', toggleTracking);
+    searchInput.addEventListener('input', renderSearchResults);
+    document.querySelector('[data-theme-toggle]').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      document.querySelector('[data-theme-toggle]').textContent = next === 'dark' ? '☀️' : '🌙';
+      renderMap();
+    });
+
+    renderFilters();
+    renderQuickAccess();
+    renderFloorTabs();
+    populateSelectors();
+    renderSearchResults();
+    renderMap();
+    selectRoom('116', 'ground', false);
+  </script>
+</body>
+
+</html>
